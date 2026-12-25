@@ -25,7 +25,7 @@ for index, name in JOINTS do
 	INDEX[name] = index
 end
 local COUNT = #JOINTS
-local ROOT, WAIST, NECK, RS, RE, RW, LS, LE, LW = 1, 2, 3, 4, 5, 6, 7, 8, 9
+local ROOT, WAIST, NECK, RS, RE, LS, LE = 1, 2, 3, 4, 5, 7, 8
 local RH, RK, RA, LH, LK, LA, POS = 10, 11, 12, 13, 14, 15, 16
 local ZERO = Vector3.zero
 local DOWN = Vector3.new(0, -1, 0)

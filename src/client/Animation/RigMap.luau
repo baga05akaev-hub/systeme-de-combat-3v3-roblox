@@ -170,7 +170,8 @@ function RigMap.Prepare(model: Model): Rig?
 	local queue = { root }
 	while #queue > 0 do
 		local part = table.remove(queue, 1) :: BasePart
-		for _, link in edges[part] or {} do
+		local around: { Link } = edges[part] or {}
+		for _, link in around do
 			local other = if link.Part0 == part then link.Part1 else link.Part0
 			if not rest[other] then
 				local forward = link.C0 * link.C1:Inverse()
@@ -261,16 +262,20 @@ function RigMap.Prepare(model: Model): Rig?
 			table.insert(legParts, jointPart[name])
 		end
 	end
-	local bottom, top, left, right, front, back = math.huge, -math.huge, 0, 0, 0, 0
-	for _, part in if #legParts > 0 then legParts else parts do
+	local bottom: number, top: number = math.huge, -math.huge
+	local left: number, right: number, front: number, back: number = 0, 0, 0, 0
+	local supports: { BasePart } = if #legParts > 0 then legParts else parts
+	for _, part in supports do
 		bottom = math.min(bottom, lowest(rest[part], part.Size))
 	end
 	for _, part in parts do
 		if part.Transparency < 1 or part == jointPart.Neck then
 			top = math.max(top, highest(rest[part], part.Size))
 			local at = rest[part].Position
-			left, right = math.min(left, at.X), math.max(right, at.X)
-			front, back = math.min(front, at.Z), math.max(back, at.Z)
+			left = math.min(left, at.X)
+			right = math.max(right, at.X)
+			front = math.min(front, at.Z)
+			back = math.max(back, at.Z)
 		end
 	end
 	if bottom == math.huge then
