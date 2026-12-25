@@ -1,0 +1,13 @@
+# Fichiers produits par les outils
+/build/
+sourcemap.json
+__pycache__/
+node_modules/
+*.rbxl.lock
+*.rbxlx.lock
+
+# Jamais dans le dépôt
+.env
+.env.*
+*.pem
+*.key

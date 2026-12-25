@@ -1,0 +1,17 @@
+{
+  "name": "Combat3v3",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Combat3v3": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "Combat3v3Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Combat3v3Client": { "$path": "src/client" }
+      }
+    }
+  }
+}
